@@ -1,5 +1,5 @@
 /* ST Photo Video Editor — service worker (offline) */
-var CACHE = "st-editor-v18";
+var CACHE = "st-editor-v19";
 var CORE = ["./", "index.html", "assets/manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png"];
 self.addEventListener("install", function (e) {
   /* একটা ফাইল না পেলেও ইনস্টল থামে না — যেগুলো পাওয়া গেল সেগুলোই ক্যাশে থাকে */
