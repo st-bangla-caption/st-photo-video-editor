@@ -10288,7 +10288,7 @@ var SEL='dialog[open],#admin-panel,#composer-view,#privacy-view,#about-view,#con
 function vis(){return Array.prototype.filter.call(document.querySelectorAll(SEL),function(e){var st=getComputedStyle(e);return !e.hidden&&st.display!=='none'&&st.visibility!=='hidden';});}
 var last=0;
 document.addEventListener('click',function(){setTimeout(function(){var n=vis().length;if(n>last){try{history.pushState({stBack:n},'',location.href);}catch(e){}}last=n;},60);},true);
-window.addEventListener('popstate',function(){var v=vis();if(v.length){var e=v[v.length-1];if(e.tagName==='DIALOG'){try{e.close();}catch(x){}}e.hidden=true;e.style.display='none';e.classList.remove('open','show','active');last=vis().length;}else{history.back();}});
+window.addEventListener('popstate',function(){var v=vis();if(v.length){var e=v[v.length-1];if(e.tagName==='DIALOG'){try{e.close();}catch(x){}}e.hidden=true;e.style.display='none';e.classList.remove('open','show','active');last=vis().length;}else{var now=Date.now();if(now-lastBackHome<2000){history.back();}else{lastBackHome=now;try{history.pushState({stGuard:1},'',location.href);}catch(e){}} }});
 })();
 </script>
 </body>
